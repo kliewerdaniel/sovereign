@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# SOVEREIGN data (user-specific, not committed)
+data/chromadb/
+data/personas/active/
+data/personas/stable/
+data/personas/pruned/
+data/personas/cold_storage/
+data/personas/experimental/
+data/graph_snapshots/
+
+# Logs
+logs/*.jsonl
+logs/execution_traces/
+
+# Environment variables
+.env
+.env.local
+
+# Node
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Ollama models (large files)
+models/*.gguf
+bin/llama-cli
+
+# ChromaDB persistence
+chroma.sqlite3

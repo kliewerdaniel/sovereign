@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3b5bdb;
+  border-radius: 4px;
+}
+
+/* Chat message styling */
+.message-user {
+  background: #1a1a2e;
+  border-left: 3px solid #4c6ef5;
+}
+
+.message-assistant {
+  background: #1a1a1a;
+  border-left: 3px solid #3b5bdb;
+}
+
+/* Evaluation score badges */
+.score-high {
+  color: #51cf66;
+}
+
+.score-medium {
+  color: #fcc419;
+}
+
+.score-low {
+  color: #ff6b6b;
+}

@@ -1,0 +1,64 @@
+version: "3.9"
+
+services:
+  sovereign-api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config:/app/config
+    environment:
+      - OLLAMA_ENDPOINT=http://ollama:11434
+      - NEO4J_URI=bolt://neo4j:7687
+    depends_on:
+      - ollama
+      - neo4j
+    networks:
+      - sovereign-network
+
+  sovereign-frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    networks:
+      - sovereign-network
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    networks:
+      - sovereign-network
+
+  neo4j:
+    image: neo4j:5
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/sovereign
+    volumes:
+      - neo4j-data:/data
+    networks:
+      - sovereign-network
+
+volumes:
+  ollama-models:
+  neo4j-data:
+
+networks:
+  sovereign-network:
+    driver: bridge
